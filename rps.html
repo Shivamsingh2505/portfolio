@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+<link rel="stylesheet" href="style.css">
+<style>
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    background-color: #6a0dad;
+    color: white;
+}
+button:hover {
+    transform: scale(1.1);
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+.shake {
+    animation: shake 0.5s;
+}
+#rps-result {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+#rps-result.show {
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<h1>Rock Paper Scissors</h1>
+<p>Try to beat the computer!</p>
+
+<div id="rps-buttons">
+    <button onclick="playRPS('rock')">Rock</button>
+    <button onclick="playRPS('paper')">Paper</button>
+    <button onclick="playRPS('scissors')">Scissors</button>
+</div>
+
+<p id="rps-result"></p>
+<a href="projects.html" class="button">Back to Projects</a>
+
+<script>
+function playRPS(userChoice) {
+    const buttons = document.querySelectorAll('#rps-buttons button');
+    buttons.forEach(btn => btn.classList.add('shake'));
+
+    setTimeout(() => {
+        buttons.forEach(btn => btn.classList.remove('shake'));
+    }, 500);
+
+    const choices = ['rock', 'paper', 'scissors'];
+    const computerChoice = choices[Math.floor(Math.random() * 3)];
+    let result = '';
+
+    if(userChoice === computerChoice) {
+        result = "Draw! Both chose " + userChoice;
+    } else if(
+        (userChoice === 'rock' && computerChoice === 'scissors') ||
+        (userChoice === 'paper' && computerChoice === 'rock') ||
+        (userChoice === 'scissors' && computerChoice === 'paper')
+    ) {
+        result = "You Win! Computer chose " + computerChoice;
+    } else {
+        result = "You Lose! Computer chose " + computerChoice;
+    }
+
+    const resultEl = document.getElementById('rps-result');
+    resultEl.innerText = result;
+    resultEl.classList.remove('show');
+    setTimeout(() => resultEl.classList.add('show'), 50);
+}
+</script>
+
+</body>
+</html>

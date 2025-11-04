@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice Rolling Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Dice Rolling Game</h1>
+<p>Click to roll the dice!</p>
+
+<button onclick="rollDice()">Roll Dice</button>
+<p id="dice-result"></p>
+<a href="projects.html" class="button">Back to Projects</a>
+
+<script>
+function rollDice() {
+    const dice = Math.floor(Math.random() * 6) + 1;
+    document.getElementById('dice-result').innerText = "You rolled a " + dice + "!";
+}
+</script>
+
+</body>
+</html>
